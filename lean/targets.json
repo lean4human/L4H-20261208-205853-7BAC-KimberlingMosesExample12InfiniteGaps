@@ -24,6 +24,30 @@
           "value": "本题考察相邻偏移下的两组互补解在逐项比较时，是否会在任意长的间隔后再次重合。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the values are 8 and 9. The recomputation puts the fourth coincidence at 21. The printed extra gap lengths at 6000 occur only later. Both larger samples reproduce exactly.",
+        "correspondence": {
+          "conclusion": "The set of distinct positive lengths between successive coincidences is infinite across all natural indices.",
+          "correspondence": "The manuscript and Lean use the p. 10 definition of Δ and the explicit prose on p. 11. The printed T heading of each finite list refers to gap samples.",
+          "definitions": "Increasing positive complementary ranges, zero-based indexing, the signed difference and consecutive ordered gaps are preserved.",
+          "hypotheses": "The complementary pairs independently satisfy equation (11) at offsets 6 and 7, and both complements start with one.",
+          "reviewer": "site-review-OzmlnAnghefhP5aQY2uER357gooQRxZHmwQ2Imk2hEo",
+          "scope": "Example 11 asks whether a signed difference is constant throughout a fixed window. Conjectures 14–16 give other offset comparisons. Conjecture 18 concerns the lower branch of the different equation a(n)=b(n)+b(2n).",
+          "source_statement": "JIS 24 (2021), Article 21.3.3, Example 12, p. 11. Its unrestricted assertion uses Δ(6,0), as defined on p. 10 using equation (11) on p. 9."
+        },
+        "dependencies": "The target imports Mathlib for strict monotonicity and set infinitude. The complete proof is standalone against the frozen target and adapts the pinned TrureTuring prefix-uniqueness proof for its final reduction.",
+        "domains": "Four functions from ℕ to ℕ with positive values and within-pair increasing, disjoint, exhaustive ranges over positive integers. Subtract the values as integers and measure distances as natural numbers.",
+        "evidence": {
+          "audit_sha256": "6aee349528ccfe7c82981a96d080706947ed935387f3b3e781aa1c3a933f3e64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e64379feb24e0e344273c0bab1caa37dc28b3e0083a374418fbbaf4ae6400259"
+        },
+        "nonvacuity": "The two six-slot complement models have been checked by the Lean kernel. The proof shows that the coincidences have arbitrarily large indices.",
+        "preparer": "site-publication-e194e6c971f94834fc547f989706264c499883e6",
+        "reviewer": "site-review-OzmlnAnghefhP5aQY2uER357gooQRxZHmwQ2Imk2hEo",
+        "source_sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7",
+        "target_digest": "d77987d7e61834137b69d5729fed05e0df4f7953089ca0877fc50993666db272"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "e194e6c971f94834fc547f989706264c499883e6",
         "sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d77987d7e61834137b69d5729fed05e0df4f7953089ca0877fc50993666db272"
     }
   }

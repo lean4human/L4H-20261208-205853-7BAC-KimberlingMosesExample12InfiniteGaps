@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is an allowed index. Positivity excludes zero as a sequence value, and coverage starts at one.",
+      "clause": "complements",
+      "conclusion": "Both pairs are increasing enumerations of the positive integers split between their first and second sequences, as in the paper's introduction.",
+      "definitions": "StrictMono gives the order of both enumerations. Positivity places both ranges in the positive integers. Disjointness and coverage identify the second range with the complement of the first.",
+      "dependencies": "Only natural order and equality are required for the partition. The equation and b(0)=1 then specify which partitions are solutions.",
+      "hypotheses": "The target requires the two partitions separately for the two offsets. A value may occur in both first sequences at the same index.",
+      "nonvacuity": "The block constructions give a pair at each offset. In each block [7r,7r+6] for r≥1 the first sequence uses one entry and the second lists the six remaining entries. The second sequence also starts with 1 through 6.",
+      "quantifiers": "Each of the four functions has every natural index, beginning at zero. Within each offset pair the conditions apply to all indices, including pairs of unequal indices.",
+      "scope_and_credit": "Kimberling and Moses, §1, printed p. 2, and the strictly increasing convention stated in the abstract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the recurrences force a(0)=8 and a*(0)=9. Subscripts 2n and 4n are both zero at this index.",
+      "clause": "equation",
+      "conclusion": "Both recurrences are recorded literally as sums with the respective constant, and the initial conditions are preserved.",
+      "definitions": "The advanced subscripts select entries 2n and 4n of the complementary sequence at the same offset. The starred equation uses the starred complement throughout.",
+      "dependencies": "Theorem 1 with f(x,y)=x+y+c, g(n)=2n and h(n)=4n supplies the paper's existence and uniqueness claim. The reviewed Lean proof supplies its own constructions and uniqueness of the first sequences.",
+      "hypotheses": "Both second sequences start at one and both pairs satisfy the complement conditions. Equation (11) takes c=6 in the first equation and c+1=7 in the other.",
+      "nonvacuity": "For the explicit models, the six-slot complement blocks verify the equation for the residues of n modulo three. Both equations match their initial values.",
+      "quantifiers": "The recurrence applies at every natural index in each pair. The target specializes the two independent instances of the same structure at 6 and 7.",
+      "scope_and_credit": "Kimberling and Moses, §4, printed p. 9, equation (11) and Table 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial signed difference is +1 and index zero is excluded by the predicate itself. The first coincidence occurs at index 3, where both first sequences equal 28.",
+      "clause": "coincidences",
+      "conclusion": "Membership is equivalent to the equality a*(n)=a(n). The set records every such coincidence, including ones beyond the experiments.",
+      "definitions": "A set of indices with its inherited natural order has exactly the membership and ordering of the increasing enumeration T(6,0). Both summands are cast to integers before subtraction.",
+      "dependencies": "Integer subtraction prevents truncation from turning negative differences into zero. The case a*(9)=70 and a(9)=71 illustrates the distinction.",
+      "hypotheses": "The two pairs are solutions of (11) at the specified offsets. The zero condition compares the first sequences and leaves the two complementary sequences implicit in those solutions.",
+      "nonvacuity": "The recomputed prefix begins at 3,6,12,21. The reviewed proof gives arbitrarily late members using the recursion for the agreement predicate.",
+      "quantifiers": "All n in ℕ are tested at the same index in the two first sequences. The signed difference is taken from offset 7 minus offset 6.",
+      "scope_and_credit": "Kimberling and Moses, printed p. 10 definition of T(c,i), specialized at c=6 and i=0 in Example 12 on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference from index 3 to 12 has an intervening coincidence at 6. The pair 12 to 21 is consecutive and realizes gap 9.",
+      "clause": "adjacent-gaps",
+      "conclusion": "The set collects distinct differences of consecutive coincidences. Repeated realizations of the same difference give a single set element.",
+      "definitions": "Successive members of ordered T are exactly the pairs with both endpoints in T and no intervening member. Their increasing order makes j−i positive.",
+      "dependencies": "The definitions on p. 10 and the singleton gap set for T(2,1)=ℕ₀ in Example 11 identify the consecutive-difference convention.",
+      "hypotheses": "The endpoints must satisfy the zero-difference predicate. Intermediate natural indices are allowed to have either sign of nonzero difference.",
+      "nonvacuity": "The first consecutive pairs (3,6) and (6,12) realize lengths 3 and 6. The witness definition also makes sense for finite samples and sets with fewer than two members.",
+      "quantifiers": "The two endpoints are existentially quantified, and every strictly interior natural index must fail the coincidence condition.",
+      "scope_and_credit": "Kimberling and Moses, §4, printed pp. 10–11. Example 12 prints the gap sample lists with the T(6,0) label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limits 6000, 12000 and 16000 are experimental cutoffs in the paper. The positive gaps of the frozen proposition have no cutoff.",
+      "clause": "unrestricted-infinitude",
+      "conclusion": "For every natural bound there is a consecutive coincidence pair with greater separation. Infinitude of coincidence indices alone is a weaker property.",
+      "definitions": "Set.Infinite asserts that the set of natural gap lengths is infinite. For subsets of ℕ this is equivalent to the lengths being unbounded.",
+      "dependencies": "The verified solution constructs the models and proves unbounded gaps using Mathlib. The related fixed TrureTuring module supplies the adapted prefix-uniqueness argument, while its offset theorems compare 0 with 2, 3 or 5.",
+      "hypotheses": "The only assumptions are the two solution structures in the stated offsets. The universal formulation agrees with the unique-solution reading, supported by the two explicit models and uniqueness of their first sequences.",
+      "nonvacuity": "The checked solution supplies two actual models, arbitrarily late coincidences and arbitrarily long intervals without a coincidence. Surrounding such an interval by the nearest coincidences gives a gap of the required size.",
+      "quantifiers": "Every qualifying pair at offset 6 and every qualifying pair at offset 7 is covered. The indices of all coincidences and gaps range over the entire natural line.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, Example 12 on p. 11, published February 6, 2021. Their prose explicitly suggests the unrestricted infinitude assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e64379feb24e0e344273c0bab1caa37dc28b3e0083a374418fbbaf4ae6400259",
+  "repository": "lean4human/L4H-20261208-205853-7BAC-KimberlingMosesExample12InfiniteGaps",
+  "reviewer_operation": "site-review-OzmlnAnghefhP5aQY2uER357gooQRxZHmwQ2Imk2hEo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kimberling and Moses define increasing complementary sequences on p. 2, then give the two offset equations and initial values in (11) on p. 9. The p. 10 definitions specify the index sequence T(c,i) of the signed difference and the set Δ(c,i) of successive differences. Example 11 confirms the convention with T(2,1)=ℕ₀ and Δ(2,1)={1}. On p. 11 Example 12 explicitly suggests that Δ(6,0) is infinite when n has no upper bound. The sample headings T(6,0) label gap values, and the initial coincidence list misprints 21 as 31. Direct recomputation matches the offset 6 and 7 rows of Table 3, reproduces the lists for 12000 and 16000, and identifies the four extra entries at cutoff 6000. The frozen English and Chinese statements and Lean preserve the independent complementary solutions, the signed zero test, the consecutive endpoints and the full domain. The paper offers finite evidence for this assertion. The cited fixed results on offsets 0/2, 0/3 and 0/5 concern different targets. The separately compiled Solution.lean proves the full Example 12 assertion.",
+  "source_digest": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7",
+  "target_id": "proposition"
+}

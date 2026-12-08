@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each sequence is indexed by $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$. In each pair the sequences are strictly increasing and their ranges partition the positive integers.",
+      "id": "complements",
+      "lean_fragment": "a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ i, 0 < a i\n  b_pos : ∀ j, 0 < b j\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\in\\mathbb{N}_0$,\n$$\n b_0=b_0^*=1,\\qquad\n a_n=b_{2n}+b_{4n}+6,\\qquad\n a_n^*=b_{2n}^*+b_{4n}^*+7.\n$$",
+      "id": "equation",
+      "lean_fragment": "b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(6,0)$ for the increasing sequence of all indices $n$ at which the signed difference $a_n^*-a_n$ is zero.",
+      "id": "coincidences",
+      "lean_fragment": "{n | (aNext n : ℤ) - (a n : ℤ) = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Delta(6,0)$ be the set of distinct gaps $j-i$ between consecutive entries $i<j$ of $T(6,0)$. In particular, no index $k$ strictly between $i$ and $j$ may satisfy $a_k^*=a_k$.",
+      "id": "adjacent-gaps",
+      "lean_fragment": "{d | ∃ i j, i ∈ T ∧ j ∈ T ∧ i < j ∧\n    (∀ k, i < k → k < j → k ∉ T) ∧ d = j - i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\Delta(6,0)$ infinite when the indices range over all of $\\mathbb{N}_0$?",
+      "id": "unrestricted-infinitude",
+      "lean_fragment": "∀ a b aNext bNext : ℕ → ℕ,\n    KimberlingMosesGapSolution 6 a b →\n    KimberlingMosesGapSolution 7 aNext bNext →\n    (kimberlingMosesGaps (kimberlingMosesCoincidences a aNext)).Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e194e6c971f94834fc547f989706264c499883e6",
+  "reading": {
+    "en": {
+      "contribution": "Example 12 asks whether the lengths of gaps between successive coincidences at offsets 6 and 7 form an infinite set over all natural indices.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed this question in Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3, §4, Example 12 on p. 11. The authors supplied finite samples. The fixed TrureTuring Conjecture 16 dossier reproduces and discusses those samples.",
+      "motivation": "The two complementary recurrences differ by a unit offset. Their signed term-by-term differences have a zero class with irregular spacing.",
+      "statement": "Let $(a,b)$ and $(a^*,b^*)$ be the complementary solutions at offsets $6$ and $7$, respectively. Write $T(6,0)$ for the increasing sequence of all indices $n$ at which the signed difference $a_n^*-a_n$ is zero.\n\nLet $\\Delta(6,0)$ be the set of distinct gaps $j-i$ between consecutive entries $i<j$ of $T(6,0)$. In particular, no index $k$ strictly between $i$ and $j$ may satisfy $a_k^*=a_k$. Is $\\Delta(6,0)$ infinite when the indices range over all of $\\mathbb{N}_0$?",
+      "title": "Kimberling–Moses Example 12 on infinitely many gaps between coincidence indices"
+    },
+    "zh": {
+      "contribution": "例 12 问偏移 6 与 7 的两组第一序列在所有自然数下标上会出现的相邻重合间隙是否有无穷多种长度。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在《Complementary Equations with Advanced Subscripts》（JIS 24，2021，文章 21.3.3）第 4 节第 11 页例 12 提出此问并给出有限样本。固定 TrureTuring 猜想 16 档案复算并讨论了这些样本。",
+      "motivation": "比较偏移相差一的两组互补递推，在两组第一序列逐项重合的位置观察相邻间隙。",
+      "statement": "设 $(a,b)$ 和 $(a^*,b^*)$ 分别为偏移 $6$ 和 $7$ 的互补解。记 $T(6,0)$ 为使有符号差 $a_n^*-a_n$ 为零的全部下标 $n$ 按递增顺序排成的数列。\n\n设 $\\Delta(6,0)$ 为 $T(6,0)$ 中相邻两项 $i<j$ 的间隙 $j-i$ 所成的集合。具体而言，严格介于 $i$ 与 $j$ 之间的每个下标 $k$ 都须满足 $a_k^*\\ne a_k$。当下标遍历整个 $\\mathbb{N}_0$ 时，$\\Delta(6,0)$ 是否为无限集？",
+      "title": "Kimberling–Moses 例 12 的重合下标是否有无穷多种相邻间隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205853-7BAC-KimberlingMosesExample12InfiniteGaps",
+  "review_scope": {
+    "boundary_cases": "At zero the values are 8 and 9. The recomputation puts the fourth coincidence at 21. The printed extra gap lengths at 6000 occur only later. Both larger samples reproduce exactly.",
+    "correspondence": {
+      "conclusion": "The set of distinct positive lengths between successive coincidences is infinite across all natural indices.",
+      "correspondence": "The manuscript and Lean use the p. 10 definition of Δ and the explicit prose on p. 11. The printed T heading of each finite list refers to gap samples.",
+      "definitions": "Increasing positive complementary ranges, zero-based indexing, the signed difference and consecutive ordered gaps are preserved.",
+      "hypotheses": "The complementary pairs independently satisfy equation (11) at offsets 6 and 7, and both complements start with one.",
+      "reviewer": "site-review-OzmlnAnghefhP5aQY2uER357gooQRxZHmwQ2Imk2hEo",
+      "scope": "Example 11 asks whether a signed difference is constant throughout a fixed window. Conjectures 14–16 give other offset comparisons. Conjecture 18 concerns the lower branch of the different equation a(n)=b(n)+b(2n).",
+      "source_statement": "JIS 24 (2021), Article 21.3.3, Example 12, p. 11. Its unrestricted assertion uses Δ(6,0), as defined on p. 10 using equation (11) on p. 9."
+    },
+    "dependencies": "The target imports Mathlib for strict monotonicity and set infinitude. The complete proof is standalone against the frozen target and adapts the pinned TrureTuring prefix-uniqueness proof for its final reduction.",
+    "domains": "Four functions from ℕ to ℕ with positive values and within-pair increasing, disjoint, exhaustive ranges over positive integers. Subtract the values as integers and measure distances as natural numbers.",
+    "nonvacuity": "The two six-slot complement models have been checked by the Lean kernel. The proof shows that the coincidences have arbitrarily large indices.",
+    "preparer": "site-publication-e194e6c971f94834fc547f989706264c499883e6",
+    "reviewer": "site-review-OzmlnAnghefhP5aQY2uER357gooQRxZHmwQ2Imk2hEo",
+    "source_sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7",
+    "target_digest": "d77987d7e61834137b69d5729fed05e0df4f7953089ca0877fc50993666db272"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§4, printed and PDF p. 11, Example 12, the paragraph beginning “It appears that”. Equation (11) and the definitions are on pp. 9–10.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed the unrestricted infinitude assertion and supplied finite samples. The TrureTuring Conjecture 16 dossier at the cited revision reproduces the samples at 12000 and 16000 and records the discrepancy at 6000. Its Lean offset comparisons use 0 versus 2, 3, or 5.",
+    "revision": "e194e6c971f94834fc547f989706264c499883e6",
+    "sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7"
+  },
+  "source_digest": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7",
+  "sources": {
+    "README.md": {
+      "sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Finite.Basic\nimport Mathlib.Order.Monotone.Basic\n\n/-- A zero-indexed complementary solution of equation (11) at offset c. -/\nstructure KimberlingMosesGapSolution (c : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ i, 0 < a i\n  b_pos : ∀ j, 0 < b j\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + c\n\n/-- The indices in T(c, 0), given the first sequences at c and c + 1. -/\ndef kimberlingMosesCoincidences (a aNext : ℕ → ℕ) : Set ℕ :=\n  {n | (aNext n : ℤ) - (a n : ℤ) = 0}\n\n/-- Distinct gaps between consecutive members, even when there are finitely many. -/\ndef kimberlingMosesGaps (T : Set ℕ) : Set ℕ :=\n  {d | ∃ i j, i ∈ T ∧ j ∈ T ∧ i < j ∧\n    (∀ k, i < k → k < j → k ∉ T) ∧ d = j - i}\n\n/-- Kimberling–Moses, §4 p. 11, Example 12 with no index cutoff. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b aNext bNext : ℕ → ℕ,\n    KimberlingMosesGapSolution 6 a b →\n    KimberlingMosesGapSolution 7 aNext bNext →\n    (kimberlingMosesGaps (kimberlingMosesCoincidences a aNext)).Infinite\n",
+    "state": "preparing",
+    "target_digest": "d77987d7e61834137b69d5729fed05e0df4f7953089ca0877fc50993666db272"
+  },
+  "target_id": "proposition"
+}
