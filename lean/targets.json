@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205853-7BAC-KimberlingMosesExample12InfiniteGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a,b)$ and $(a^*,b^*)$ be the complementary solutions at offsets $6$ and $7$, respectively. Write $T(6,0)$ for the increasing sequence of all indices $n$ at which the signed difference $a_n^*-a_n$ is zero.\n\nLet $\\Delta(6,0)$ be the set of distinct gaps $j-i$ between consecutive entries $i<j$ of $T(6,0)$. In particular, no index $k$ strictly between $i$ and $j$ may satisfy $a_k^*=a_k$. Is $\\Delta(6,0)$ infinite when the indices range over all of $\\mathbb{N}_0$?",
+          "title": "Kimberling–Moses Example 12 on infinitely many gaps between coincidence indices",
+          "value": "The question asks whether agreement between two complementary solutions with adjacent offsets can recur after arbitrarily long gaps."
+        },
+        "zh": {
+          "statement": "设 $(a,b)$ 和 $(a^*,b^*)$ 分别为偏移 $6$ 和 $7$ 的互补解。记 $T(6,0)$ 为使有符号差 $a_n^*-a_n$ 为零的全部下标 $n$ 按递增顺序排成的数列。\n\n设 $\\Delta(6,0)$ 为 $T(6,0)$ 中相邻两项 $i<j$ 的间隙 $j-i$ 所成的集合。具体而言，严格介于 $i$ 与 $j$ 之间的每个下标 $k$ 都须满足 $a_k^*\\ne a_k$。当下标遍历整个 $\\mathbb{N}_0$ 时，$\\Delta(6,0)$ 是否为无限集？",
+          "title": "Kimberling–Moses 例 12 的重合下标是否有无穷多种相邻间隙",
+          "value": "本题考察相邻偏移下的两组互补解在逐项比较时，是否会在任意长的间隔后再次重合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§4, printed and PDF p. 11, Example 12, the paragraph beginning “It appears that”. Equation (11) and the definitions are on pp. 9–10.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the unrestricted infinitude assertion and supplied finite samples. The TrureTuring Conjecture 16 dossier at the cited revision reproduces the samples at 12000 and 16000 and records the discrepancy at 6000. Its Lean offset comparisons use 0 versus 2, 3, or 5.",
+        "revision": "e194e6c971f94834fc547f989706264c499883e6",
+        "sha256": "2560999bf67ac139663acb22e241a42a867edaf3d0987ed7906e9a66ed6118f7"
+      },
+      "state": "preparing",
+      "target_digest": "d77987d7e61834137b69d5729fed05e0df4f7953089ca0877fc50993666db272"
+    }
+  }
 }
